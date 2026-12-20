@@ -13,7 +13,7 @@
         <id>https://mbseexplained.com/blog/lte-m-gnss-tracker-battery-life-calculation/</id>
         <link href="https://mbseexplained.com/blog/lte-m-gnss-tracker-battery-life-calculation/"/>
         <updated>2026-12-20T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[How to estimate battery life for an LTE-M and GNSS asset tracker: energy per event, events per day, sleep current and usable cell capacity, and why the 5-year question has no single answer.]]></summary>
+        <summary type="html"><![CDATA[How to calculate battery life for an LTE-M and GNSS tracker: energy per event, sleep current, usable cell capacity, and why 15-minute reports miss five years.]]></summary>
         <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="Battery life of an LTE-M and GNSS tracker plotted against reporting interval, rising steeply from under a year at 15 minutes and crossing the five-year line near two hours" src="https://mbseexplained.com/assets/images/banner-f660e5624c78d6ac8aa68e495c865718.png" width="1200" height="630" class="img_ev3q">
 Same tracker, same cell. Move one parameter and the answer moves by a factor of ten.</p>
 <p>"The device shall operate for at least five years on a single battery." Every asset tracker RFQ contains a version of that sentence, and the honest answer is always "it depends". On the reporting interval, on how often a GNSS fix is needed and how long it takes, on how much data is sent, on network coverage and therefore transmit power, on whether the network supports the modem's power-saving features, on temperature, and on how the battery behaves at the end of its life.</p>
@@ -44,7 +44,7 @@ Same tracker, same cell. Move one parameter and the answer moves by a factor of 
 <p>That is why "will it last five years?" has no single answer. The useful answer is the curve, with the customer's ask marked on it. It shows where the requirement is met, where it is not, and how far apart the two are.</p>
 <p>The curve also changes where you should look. At short intervals the per-report energy dominates, so GNSS time-to-fix and transmission energy are what matter. At long intervals the reports become cheap and the baseline takes over: sleep current, self-discharge and how much of the cell you can really use, especially in the cold. That is where many teams do not look. A sleep current measured once on a bench at room temperature, and never checked at the cold limit, can matter more to a long-interval estimate than a month of firmware power optimisation.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="from-a-promise-to-a-negotiation">From a promise to a negotiation<a href="https://mbseexplained.com/blog/lte-m-gnss-tracker-battery-life-calculation/#from-a-promise-to-a-negotiation" class="hash-link" aria-label="Direct link to From a promise to a negotiation" title="Direct link to From a promise to a negotiation" translate="no">​</a></h2>
-<p>The estimate becomes far more valuable when it lives somewhere it can be rerun with a new customer's values in minutes, rather than in a copied spreadsheet. Then a request that is out of reach stops being a promise you will have to break and becomes an engineering conversation. You can show the customer that the combination they asked for does not fit their enclosure's cell, and show which changes bring it back: batching uploads, taking a fix only when the asset has moved, a bigger cell. Each option has a computed consequence.</p>
+<p>The estimate becomes far more valuable when it lives somewhere it can be rerun with a new customer's values in minutes, rather than in a copied spreadsheet. Then a request that is out of reach stops being a promise you will have to break and becomes an engineering conversation. You can show the customer that the combination they asked for does not fit their enclosure's cell, and show which changes bring it back: batching uploads, taking a fix only when the asset has moved, a bigger cell. Each option has a computed consequence, and the battery line in the compliance matrix can say "Comply" with its assumptions stated rather than on hope. How that matrix gets built is the subject of <a class="" href="https://mbseexplained.com/blog/answer-customer-specification-rfq-compliance-matrix/">how to answer a customer specification in five days</a>.</p>
 <p>Often the customer's real need, read carefully from their own specification, is different from the sentence they wrote. In the book's worked example, a cold-chain customer asked for 15-minute position reports, but what they needed was a complete temperature record and a current location when someone looked. A scheme built around that need, on the same cell, reached more than five years even with the low-temperature derating applied. The scheme, its numbers and which inputs actually move the answer are worked through in full in the book.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="frequently-asked-questions">Frequently Asked Questions<a href="https://mbseexplained.com/blog/lte-m-gnss-tracker-battery-life-calculation/#frequently-asked-questions" class="hash-link" aria-label="Direct link to Frequently Asked Questions" title="Direct link to Frequently Asked Questions" translate="no">​</a></h2>
 <p><strong>How do I calculate battery life for an LTE-M GNSS tracker?</strong>
@@ -62,7 +62,7 @@ Start from data sheets, then replace each value with a bench or field measuremen
 <aside class="card_eBZx"><a class="coverLink_dG2g" aria-hidden="true" tabindex="-1" href="https://mbseexplained.com/model-once-ship-many/"><img class="cover_ooHf" src="https://mbseexplained.com/img/model-once-ship-many-cover.png" alt="" width="640" height="908" loading="lazy"></a><div class="body_Ppvs"><p class="eyebrow_UTvl">From MBSE Explained<!-- --> · Coming soon on Leanpub</p><p class="title_egRO"><a href="https://mbseexplained.com/model-once-ship-many/">Model Once, Ship Many</a></p><p class="text_SdN6">A <!-- -->77<!-- -->-page field guide to answering every new customer specification as a delta against one core MBSE model, worked end to end on an LTE-M and GNSS tracker family, with a companion model and scripts.</p><a class="link_gP8S" href="https://mbseexplained.com/model-once-ship-many/">Read more about the book →</a></div></aside>
 <p>That's the mission here at MBSE Explained, simplifying systems engineering, from EVs to the connected devices inside them. When your team quotes battery life, where does the sleep current in the calculation come from, and was it ever measured cold?</p>]]></content>
         <author>
-            <name>Blagoje Mrkic</name>
+            <name>Blagoje Mrkić</name>
             <uri>https://blnlabs.com</uri>
         </author>
         <category label="MBSE" term="MBSE"/>
@@ -77,10 +77,10 @@ Start from data sheets, then replace each value with a bench or field measuremen
         <id>https://mbseexplained.com/blog/answer-customer-specification-rfq-compliance-matrix/</id>
         <link href="https://mbseexplained.com/blog/answer-customer-specification-rfq-compliance-matrix/"/>
         <updated>2026-12-19T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[How hardware ODMs can answer an RFQ specification in days: triage each customer requirement against a core MBSE model, and stop writing optimistic 'Comply' into a hand-filled compliance matrix.]]></summary>
+        <summary type="html"><![CDATA[How to answer a customer specification in days: triage each RFQ requirement against a core MBSE model instead of filling the compliance matrix from memory.]]></summary>
         <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="A customer specification flowing into four triage classes, Covered, Parameter, Extension and Conflict, and out as a compliance matrix" src="https://mbseexplained.com/assets/images/banner-869b88aeba2ebb563865ec9069386aa6.png" width="1200" height="630" class="img_ev3q">
 Every customer statement gets one class. The class, not the mood of the day, decides the answer.</p>
-<p>A customer sends a specification, sometimes forty pages, sometimes a spreadsheet with a logo on it. Sales wants a quote in ten working days. Engineering wants a month to understand what is actually being asked. Somewhere in between, a compliance matrix gets filled in by the people who know the last product best, mostly from memory, and a price goes out before anyone has checked whether the battery can last as long as the customer has been told.</p>
+<p>A customer sends a specification, sometimes forty pages, sometimes a spreadsheet with a logo on it. Sales wants a quote in ten working days. Engineering wants a month to understand what is actually being asked. Somewhere in between, a compliance matrix gets filled in by the people who know the last product best, mostly from memory, and a price goes out before anyone has checked whether <a class="" href="https://mbseexplained.com/blog/lte-m-gnss-tracker-battery-life-calculation/">the battery can last</a> as long as the customer has been told.</p>
 <p>Welcome to MBSE Explained. This post is about the part of an RFQ response that causes the most trouble three months later: deciding, line by line, what you can promise. It describes a different way to do it, triage against a core model, drawn from my new field guide, <a class="" href="https://mbseexplained.com/model-once-ship-many/">Model Once, Ship Many</a>. If you have not read it yet, the previous post explains <a class="" href="https://mbseexplained.com/blog/clone-and-own-vs-core-model-odm-product-variants/">why copying the last project stops working</a>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-compliance-matrix-is-the-riskiest-document-in-the-quote">The compliance matrix is the riskiest document in the quote<a href="https://mbseexplained.com/blog/answer-customer-specification-rfq-compliance-matrix/#the-compliance-matrix-is-the-riskiest-document-in-the-quote" class="hash-link" aria-label="Direct link to The compliance matrix is the riskiest document in the quote" title="Direct link to The compliance matrix is the riskiest document in the quote" translate="no">​</a></h2>
 <p>Every response to a customer specification includes a compliance matrix: the customer's requirements in one column, your statement of compliance in the next, comments in a third. The usual statements are some version of <em>Comply</em>, <em>Comply with clarification</em>, <em>Partial</em> and <em>Do not comply</em>.</p>
@@ -133,7 +133,7 @@ A tool helps, and the <a class="" href="https://mbseexplained.com/blog/requireme
 <aside class="card_eBZx"><a class="coverLink_dG2g" aria-hidden="true" tabindex="-1" href="https://mbseexplained.com/model-once-ship-many/"><img class="cover_ooHf" src="https://mbseexplained.com/img/model-once-ship-many-cover.png" alt="" width="640" height="908" loading="lazy"></a><div class="body_Ppvs"><p class="eyebrow_UTvl">From MBSE Explained<!-- --> · Coming soon on Leanpub</p><p class="title_egRO"><a href="https://mbseexplained.com/model-once-ship-many/">Model Once, Ship Many</a></p><p class="text_SdN6">A <!-- -->77<!-- -->-page field guide to answering every new customer specification as a delta against one core MBSE model, worked end to end on an LTE-M and GNSS tracker family, with a companion model and scripts.</p><a class="link_gP8S" href="https://mbseexplained.com/model-once-ship-many/">Read more about the book →</a></div></aside>
 <p>That's the mission here at MBSE Explained, simplifying systems engineering, from EVs to the connected devices inside them. When your team fills in a compliance matrix, who decides that a row says "Comply", and what do they check it against?</p>]]></content>
         <author>
-            <name>Blagoje Mrkic</name>
+            <name>Blagoje Mrkić</name>
             <uri>https://blnlabs.com</uri>
         </author>
         <category label="MBSE" term="MBSE"/>
@@ -148,7 +148,7 @@ A tool helps, and the <a class="" href="https://mbseexplained.com/blog/requireme
         <id>https://mbseexplained.com/blog/clone-and-own-vs-core-model-odm-product-variants/</id>
         <link href="https://mbseexplained.com/blog/clone-and-own-vs-core-model-odm-product-variants/"/>
         <updated>2026-12-18T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Clone-and-own is the right call for your first hardware variants and the wrong one by the fourth. Why copying the last project stops paying, and what a core MBSE model changes for ODMs.]]></summary>
+        <summary type="html"><![CDATA[Clone-and-own suits your first hardware variants and fails by the fourth. Why copying the last project stops paying, and what a core MBSE model changes.]]></summary>
         <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="Clone-and-own on the left, each copy drifting away from the last; a core model on the right, with customer variants referencing it" src="https://mbseexplained.com/assets/images/banner-34187dd8272fc4c83d6ef80a13f52ac2.png" width="1200" height="630" class="img_ev3q">
 Copies drift. A core stays one answer to "what does our product do".</p>
 <p>A request for quotation arrives on a Tuesday. The customer wants an asset tracker: LTE-M, GNSS, five years on one battery, survives a pressure washer. The engineering team has built three trackers this year, so the fourth begins the way the other three did. Someone opens the newest project folder, reads the new specification beside the old spreadsheet, and starts marking lines as "same", "similar" or "new".</p>
@@ -170,7 +170,7 @@ Copies drift. A core stays one answer to "what does our product do".</p>
 <p><strong>Evidence that does not transfer.</strong> A test report for tracker two proves something about tracker two. Whether it proves anything about tracker four depends on whether the tested behaviour is unchanged, which nobody can state with confidence when the two designs are separate copies with separate histories. For radio and carrier certification, that uncertainty is expensive.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-a-better-template-does-not-fix-it">Why a better template does not fix it<a href="https://mbseexplained.com/blog/clone-and-own-vs-core-model-odm-product-variants/#why-a-better-template-does-not-fix-it" class="hash-link" aria-label="Direct link to Why a better template does not fix it" title="Direct link to Why a better template does not fix it" translate="no">​</a></h2>
 <p>The obvious response is a documentation fix: a better requirements template, a standard power-budget workbook. Templates help, and they are not enough, because the knowledge lost between tracker three and tracker four is mostly <em>relational</em>.</p>
-<p>It is the fact that the GNSS antenna placement depends on the enclosure, that the enclosure depends on the battery size, that the battery size depends on the reporting interval, and that the reporting interval appears in four customer requirements written four different ways. Spreadsheets hold values well and relationships badly. A system model holds both. When a customer changes the reporting interval, a model with the right structure can tell you which requirements, design elements, analyses and tests it touches. A folder of documents can tell you which files contain the word "interval".</p>
+<p>It is the fact that the GNSS antenna placement depends on the enclosure, that the enclosure depends on the battery size, that the battery size depends on <a class="" href="https://mbseexplained.com/blog/lte-m-gnss-tracker-battery-life-calculation/">the reporting interval</a>, and that the reporting interval appears in four customer requirements written four different ways. Spreadsheets hold values well and relationships badly. A system model holds both. When a customer changes the reporting interval, a model with the right structure can tell you which requirements, design elements, analyses and tests it touches. A folder of documents can tell you which files contain the word "interval".</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="where-the-curves-cross">Where the curves cross<a href="https://mbseexplained.com/blog/clone-and-own-vs-core-model-odm-product-variants/#where-the-curves-cross" class="hash-link" aria-label="Direct link to Where the curves cross" title="Direct link to Where the curves cross" translate="no">​</a></h2>
 <p>The cost of clone-and-own is cumulative. Each copy costs a little more than the last, because copies drift and the comparison grows. The cost of a managed core is mostly up front: more effort once, then every variant after it is cheaper.</p>
 <p>Product line literature usually puts the break-even at around three similar products, and in practice the lines tend to cross around the fourth. The exact number depends on the product and the team. What matters is the shape. Every ODM crosses that line eventually. Most cross it without noticing, and keep paying the higher rate for years.</p>
@@ -198,7 +198,7 @@ A single model that contains every alternative the family supports, from which a
 <aside class="card_eBZx"><a class="coverLink_dG2g" aria-hidden="true" tabindex="-1" href="https://mbseexplained.com/model-once-ship-many/"><img class="cover_ooHf" src="https://mbseexplained.com/img/model-once-ship-many-cover.png" alt="" width="640" height="908" loading="lazy"></a><div class="body_Ppvs"><p class="eyebrow_UTvl">From MBSE Explained<!-- --> · Coming soon on Leanpub</p><p class="title_egRO"><a href="https://mbseexplained.com/model-once-ship-many/">Model Once, Ship Many</a></p><p class="text_SdN6">A <!-- -->77<!-- -->-page field guide to answering every new customer specification as a delta against one core MBSE model, worked end to end on an LTE-M and GNSS tracker family, with a companion model and scripts.</p><a class="link_gP8S" href="https://mbseexplained.com/model-once-ship-many/">Read more about the book →</a></div></aside>
 <p>That's the mission here at MBSE Explained, simplifying systems engineering, from EVs to the connected devices inside them. If you work at an ODM or a design house, how many copies of your "base design" are in circulation right now, and do they agree on the sleep current?</p>]]></content>
         <author>
-            <name>Blagoje Mrkic</name>
+            <name>Blagoje Mrkić</name>
             <uri>https://blnlabs.com</uri>
         </author>
         <category label="MBSE" term="MBSE"/>
@@ -254,7 +254,7 @@ When the evidence is part of the Definition of Done, it exists the day the item 
 <aside class="card_eBZx"><a class="coverLink_dG2g" aria-hidden="true" tabindex="-1" href="https://mbseexplained.com/sprinting-through-the-v/"><img class="cover_ooHf" src="https://mbseexplained.com/img/sprinting-through-the-v-cover.png" alt="" width="640" height="908" loading="lazy"></a><div class="body_Ppvs"><p class="eyebrow_UTvl">From MBSE Explained</p><p class="title_egRO"><a href="https://mbseexplained.com/sprinting-through-the-v/">Sprinting through the V</a></p><p class="text_SdN6">A 43-page field guide to running automotive V-model programmes on real agile sprints — with ASPICE and ISO&nbsp;26262 evidence produced as you go, not reconstructed before the audit.</p><a class="link_gP8S" href="https://mbseexplained.com/sprinting-through-the-v/">Read more about the book →</a></div></aside>
 <p>That's the mission here at MBSE Explained, simplifying systems for smarter EVs. If you've been through an assessment with an agile team, what did the assessor ask about first?</p>]]></content>
         <author>
-            <name>Blagoje Mrkic</name>
+            <name>Blagoje Mrkić</name>
             <uri>https://blnlabs.com</uri>
         </author>
         <category label="ASPICE" term="ASPICE"/>
@@ -334,7 +334,7 @@ From the Definition of Done. When every completed item must carry its trace link
 <aside class="card_eBZx"><a class="coverLink_dG2g" aria-hidden="true" tabindex="-1" href="https://mbseexplained.com/sprinting-through-the-v/"><img class="cover_ooHf" src="https://mbseexplained.com/img/sprinting-through-the-v-cover.png" alt="" width="640" height="908" loading="lazy"></a><div class="body_Ppvs"><p class="eyebrow_UTvl">From MBSE Explained</p><p class="title_egRO"><a href="https://mbseexplained.com/sprinting-through-the-v/">Sprinting through the V</a></p><p class="text_SdN6">A 43-page field guide to running automotive V-model programmes on real agile sprints — with ASPICE and ISO&nbsp;26262 evidence produced as you go, not reconstructed before the audit.</p><a class="link_gP8S" href="https://mbseexplained.com/sprinting-through-the-v/">Read more about the book →</a></div></aside>
 <p>That's the mission here at MBSE Explained, simplifying systems for smarter EVs. If your team is running sprints inside a V right now, which part breaks first for you: the slicing, the gates, or the hardware cadence?</p>]]></content>
         <author>
-            <name>Blagoje Mrkic</name>
+            <name>Blagoje Mrkić</name>
             <uri>https://blnlabs.com</uri>
         </author>
         <category label="MBSE" term="MBSE"/>
@@ -393,7 +393,7 @@ Six ways automotive teams combine the V-model with agile, and what each one actu
 <aside class="card_eBZx"><a class="coverLink_dG2g" aria-hidden="true" tabindex="-1" href="https://mbseexplained.com/sprinting-through-the-v/"><img class="cover_ooHf" src="https://mbseexplained.com/img/sprinting-through-the-v-cover.png" alt="" width="640" height="908" loading="lazy"></a><div class="body_Ppvs"><p class="eyebrow_UTvl">From MBSE Explained</p><p class="title_egRO"><a href="https://mbseexplained.com/sprinting-through-the-v/">Sprinting through the V</a></p><p class="text_SdN6">A 43-page field guide to running automotive V-model programmes on real agile sprints — with ASPICE and ISO&nbsp;26262 evidence produced as you go, not reconstructed before the audit.</p><a class="link_gP8S" href="https://mbseexplained.com/sprinting-through-the-v/">Read more about the book →</a></div></aside>
 <p>That's the mission here at MBSE Explained, simplifying systems for smarter EVs. Which of the six is your team running today, and was it a choice?</p>]]></content>
         <author>
-            <name>Blagoje Mrkic</name>
+            <name>Blagoje Mrkić</name>
             <uri>https://blnlabs.com</uri>
         </author>
         <category label="MBSE" term="MBSE"/>
@@ -466,7 +466,7 @@ The XML, the architecture, and now the details behind every block — in one win
 <aside class="card_eBZx"><a class="coverLink_dG2g" aria-hidden="true" tabindex="-1" href="https://mbseexplained.com/sprinting-through-the-v/"><img class="cover_ooHf" src="https://mbseexplained.com/img/sprinting-through-the-v-cover.png" alt="" width="640" height="908" loading="lazy"></a><div class="body_Ppvs"><p class="eyebrow_UTvl">From MBSE Explained</p><p class="title_egRO"><a href="https://mbseexplained.com/sprinting-through-the-v/">Sprinting through the V</a></p><p class="text_SdN6">A 43-page field guide to running automotive V-model programmes on real agile sprints — with ASPICE and ISO&nbsp;26262 evidence produced as you go, not reconstructed before the audit.</p><a class="link_gP8S" href="https://mbseexplained.com/sprinting-through-the-v/">Read more about the book →</a></div></aside>
 <p>That's the mission here at MBSE Explained — simplifying systems for smarter EVs. If you try it, tell me what the details panel is still missing. That list is where the next version comes from.</p>]]></content>
         <author>
-            <name>Blagoje Mrkic</name>
+            <name>Blagoje Mrkić</name>
             <uri>https://blnlabs.com</uri>
         </author>
         <category label="automotive" term="automotive"/>
@@ -541,7 +541,7 @@ The full chain: SysML for problem and solution domain, UML for the software insi
 <p>None of this requires a heroic toolchain. It requires deciding where each model's authority begins and ends — and then being disciplined enough not to blur those lines when a deadline arrives.</p>
 <p>That's the mission here at MBSE Explained — simplifying systems for smarter EVs. Where does this chain break in your organization: the SysML-to-UML handoff, or keeping the model and the code in sync afterwards? I'd genuinely like to know in the comments — it's the question I get asked most.</p>]]></content>
         <author>
-            <name>Blagoje Mrkic</name>
+            <name>Blagoje Mrkić</name>
             <uri>https://blnlabs.com</uri>
         </author>
         <category label="MBSE" term="MBSE"/>
@@ -581,7 +581,7 @@ Two updates to <a href="https://easyarxml.com/" target="_blank" rel="noopener no
 <p>If you work with ARXML, <a href="https://easyarxml.com/" target="_blank" rel="noopener noreferrer" class="">try it with one of your own files</a> — and if you still don't trust it, that's exactly what the Network tab is for.</p>
 <p>That's the mission here at MBSE Explained — simplifying systems for smarter EVs. What's the ARXML task that most often makes you reach for a heavyweight tool when you wish you didn't have to? Tell me in the comments — it shapes what I build next.</p>]]></content>
         <author>
-            <name>Blagoje Mrkic</name>
+            <name>Blagoje Mrkić</name>
             <uri>https://blnlabs.com</uri>
         </author>
         <category label="automotive" term="automotive"/>
@@ -638,7 +638,7 @@ What an ARXML file actually contains: software components, their ports, and the 
 <p>That sets up the more uncomfortable question I want to tackle next: given that you constantly need to <em>read</em> these files — to review a supplier's work, to understand something a colleague sent, to sanity-check an integration — why is simply opening one so often gated behind an expensive tool license? That's the subject of the <a class="" href="https://mbseexplained.com/blog/arxml-license-trap-review-without-a-seat/">next post</a>.</p>
 <p>That's the mission here at MBSE Explained — simplifying systems for smarter EVs. If ARXML has ever ruined an afternoon for you, tell me how in the comments — I'd like to hear which part of the format trips your team up most.</p>]]></content>
         <author>
-            <name>Blagoje Mrkic</name>
+            <name>Blagoje Mrkić</name>
             <uri>https://blnlabs.com</uri>
         </author>
         <category label="MBSE" term="MBSE"/>
